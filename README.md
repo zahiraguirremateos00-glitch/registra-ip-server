@@ -29,6 +29,8 @@ Queda escuchando en http://localhost:4000
 
 Los casos se guardan como JSON en `data/casos/` (código en `casos.js`).
 
+**Transiciones válidas:** Reportado → En revisión → Resuelto, un paso a la vez. Cualquier otra (saltar de Reportado a Resuelto, regresar de estado o mover un caso Resuelto) responde **400** con el motivo.
+
 ## Similitud (Práctica 6)
 `similitud.js` calcula el porcentaje con el **índice de Jaccard** sobre las palabras clave del título + descripción:
 palabras en común ÷ palabras únicas de ambas obras × 100. Es una **simulación educativa**, no un detector de plagio profesional.

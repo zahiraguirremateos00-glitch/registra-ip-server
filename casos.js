@@ -16,6 +16,23 @@ import path from 'node:path'
 export const PREFIJO_CASO = 'CASO-2221'
 export const ESTADOS = ['Reportado', 'En revisión', 'Resuelto']
 
+// ---------------------------------------------------------------------
+// Transiciones válidas: solo se avanza un paso, en orden.
+//   Reportado -> En revisión -> Resuelto
+// No se puede saltar de Reportado a Resuelto: un caso no puede tener
+// dictamen sin que alguien haya revisado las obras. Así cada caso
+// resuelto tiene en su historial una etapa de revisión (trazabilidad),
+// y un clic o arrastre accidental no cierra un caso sin analizarlo.
+// Tampoco se regresa de estado: Resuelto es final.
+// La regla vive en el BACKEND para que ningún cliente (ni otra app ni una
+// petición hecha a mano) pueda saltársela.
+// ---------------------------------------------------------------------
+export const TRANSICIONES = {
+  Reportado: ['En revisión'],
+  'En revisión': ['Resuelto'],
+  Resuelto: [],
+}
+
 export function crearRutasCasos(dirCasos, leerObras) {
   fs.mkdirSync(dirCasos, { recursive: true })
   const rutas = express.Router()
@@ -107,6 +124,17 @@ export function crearRutasCasos(dirCasos, leerObras) {
       return res.status(400).json({ errores: [`Estado inválido. Usa: ${ESTADOS.join(', ')}.`] })
     }
     if (nuevo === caso.estado) return res.json(caso)
+    if (!TRANSICIONES[caso.estado].includes(nuevo)) {
+      const permitidos = TRANSICIONES[caso.estado]
+      return res.status(400).json({
+        errores: [
+          `Transición inválida: no se puede pasar de "${caso.estado}" a "${nuevo}". ` +
+            (permitidos.length
+              ? `Desde "${caso.estado}" solo se puede pasar a "${permitidos.join('", "')}".`
+              : `"${caso.estado}" es un estado final.`),
+        ],
+      })
+    }
 
     const ahora = new Date().toISOString()
     caso.estado = nuevo
