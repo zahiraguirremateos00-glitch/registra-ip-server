@@ -1,0 +1,120 @@
+// =====================================================================
+// Casos de posible plagio — REGISTRA-IP · Práctica 7
+// Cada caso es un JSON en data/casos/ con folio CASO-2221-###
+// (últimos 4 dígitos de la boleta 2026602221).
+//
+// Rutas:
+//   GET   /casos                 lista de casos
+//   GET   /casos/:folio          un caso
+//   POST  /casos                 crea un caso (estado inicial: Reportado)
+//   PATCH /casos/:folio/estado   cambia el estado de un caso
+// =====================================================================
+import express from 'express'
+import fs from 'node:fs'
+import path from 'node:path'
+
+export const PREFIJO_CASO = 'CASO-2221'
+export const ESTADOS = ['Reportado', 'En revisión', 'Resuelto']
+
+export function crearRutasCasos(dirCasos, leerObras) {
+  fs.mkdirSync(dirCasos, { recursive: true })
+  const rutas = express.Router()
+
+  const archivoDe = (folio) => path.join(dirCasos, `${folio}.json`)
+  const guardar = (caso) => fs.writeFileSync(archivoDe(caso.folio), JSON.stringify(caso, null, 2))
+
+  function leerCasos() {
+    return fs
+      .readdirSync(dirCasos)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => JSON.parse(fs.readFileSync(path.join(dirCasos, f), 'utf8')))
+      .sort((a, b) => a.folio.localeCompare(b.folio))
+  }
+
+  function leerCaso(folio) {
+    if (!/^CASO-\d{4}-\d{3}$/.test(folio) || !fs.existsSync(archivoDe(folio))) return null
+    return JSON.parse(fs.readFileSync(archivoDe(folio), 'utf8'))
+  }
+
+  function siguienteFolio() {
+    const numeros = leerCasos().map((c) => Number(c.folio.split('-').pop()))
+    const siguiente = (numeros.length ? Math.max(...numeros) : 0) + 1
+    return `${PREFIJO_CASO}-${String(siguiente).padStart(3, '0')}`
+  }
+
+  rutas.get('/', (req, res) => {
+    res.json(leerCasos())
+  })
+
+  rutas.get('/:folio', (req, res) => {
+    const caso = leerCaso(req.params.folio)
+    if (!caso) return res.status(404).json({ errores: ['No existe un caso con ese folio.'] })
+    res.json(caso)
+  })
+
+  rutas.post('/', (req, res) => {
+    const { folioObraOriginal, folioObraSospechosa } = req.body ?? {}
+    const porcentajeSimilitud = Number(req.body?.porcentajeSimilitud)
+    const obras = leerObras()
+    const existe = (folio) => obras.some((o) => o.folio === folio)
+
+    const errores = []
+    if (!existe(folioObraOriginal)) errores.push('La obra original no existe.')
+    if (!existe(folioObraSospechosa)) errores.push('La obra sospechosa no existe.')
+    if (folioObraOriginal && folioObraOriginal === folioObraSospechosa) {
+      errores.push('Una obra no se puede reportar contra sí misma.')
+    }
+    if (!Number.isFinite(porcentajeSimilitud) || porcentajeSimilitud < 0 || porcentajeSimilitud > 100) {
+      errores.push('El porcentaje de similitud debe estar entre 0 y 100.')
+    }
+    if (errores.length) return res.status(400).json({ errores })
+
+    // Evita duplicados: no puede haber dos casos abiertos del mismo par de obras
+    const par = [folioObraOriginal, folioObraSospechosa].sort().join('|')
+    const abierto = leerCasos().find(
+      (c) =>
+        c.estado !== 'Resuelto' &&
+        [c.folioObraOriginal, c.folioObraSospechosa].sort().join('|') === par,
+    )
+    if (abierto) {
+      return res.status(409).json({
+        errores: [`Ya existe el caso ${abierto.folio} abierto para estas obras.`],
+        caso: abierto,
+      })
+    }
+
+    const ahora = new Date().toISOString()
+    const caso = {
+      folio: siguienteFolio(),
+      folioObraOriginal,
+      folioObraSospechosa,
+      porcentajeSimilitud,
+      estado: 'Reportado',
+      fechaReporte: ahora,
+      fechaEstado: ahora, // desde cuándo está en el estado actual
+      historial: [{ estado: 'Reportado', fecha: ahora }],
+    }
+    guardar(caso)
+    res.status(201).json(caso)
+  })
+
+  rutas.patch('/:folio/estado', (req, res) => {
+    const caso = leerCaso(req.params.folio)
+    if (!caso) return res.status(404).json({ errores: ['No existe un caso con ese folio.'] })
+
+    const nuevo = req.body?.estado
+    if (!ESTADOS.includes(nuevo)) {
+      return res.status(400).json({ errores: [`Estado inválido. Usa: ${ESTADOS.join(', ')}.`] })
+    }
+    if (nuevo === caso.estado) return res.json(caso)
+
+    const ahora = new Date().toISOString()
+    caso.estado = nuevo
+    caso.fechaEstado = ahora
+    caso.historial.push({ estado: nuevo, fecha: ahora })
+    guardar(caso)
+    res.json(caso)
+  })
+
+  return rutas
+}

@@ -14,6 +14,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { obrasSimilares } from './similitud.js'
+import { crearRutasCasos } from './casos.js'
 
 const PUERTO = 4000
 const PREFIJO_FOLIO = 'OBRA-2221'
@@ -23,6 +24,7 @@ const CATEGORIAS = ['Diseño', 'Fotografía', 'Literatura', 'Audiovisual', 'Mús
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const DIR_UPLOADS = path.join(__dirname, 'uploads')
 const DIR_OBRAS = path.join(__dirname, 'data', 'obras')
+const DIR_CASOS = path.join(__dirname, 'data', 'casos')
 
 // Crea las carpetas si no existen
 fs.mkdirSync(DIR_UPLOADS, { recursive: true })
@@ -68,6 +70,9 @@ app.use(cors())
 app.use(express.json())
 // Permite ver los archivos guardados: http://localhost:4000/uploads/OBRA-2221-001.png
 app.use('/uploads', express.static(DIR_UPLOADS))
+
+// Casos de posible plagio (Práctica 7)
+app.use('/casos', crearRutasCasos(DIR_CASOS, leerObras))
 
 app.get('/', (req, res) => {
   res.json({ servicio: 'registra-ip-server', estado: 'ok' })

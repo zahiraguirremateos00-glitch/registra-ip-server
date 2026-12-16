@@ -6,3 +6,5 @@ uploads/*
 !uploads/.gitkeep
 data/obras/*
 !data/obras/.gitkeep
+data/casos/*
+!data/casos/.gitkeep

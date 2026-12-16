@@ -19,6 +19,16 @@ Queda escuchando en http://localhost:4000
 | `GET` | `/obras/:folio` | Regresa una obra (vista de detalle y certificado) |
 | `GET` | `/obras/:folio/similares` | Compara la obra contra todas las demás y regresa las 3 más parecidas con su porcentaje |
 
+## Casos de plagio (Práctica 7)
+| Método | Ruta | Qué hace |
+|---|---|---|
+| `GET` | `/casos` | Lista de casos |
+| `GET` | `/casos/:folio` | Un caso |
+| `POST` | `/casos` | Crea un caso con `folioObraOriginal`, `folioObraSospechosa` y `porcentajeSimilitud`. Folio `CASO-2221-###`, estado inicial **Reportado** |
+| `PATCH` | `/casos/:folio/estado` | Cambia el estado (`{ "estado": "En revisión" }`) |
+
+Los casos se guardan como JSON en `data/casos/` (código en `casos.js`).
+
 ## Similitud (Práctica 6)
 `similitud.js` calcula el porcentaje con el **índice de Jaccard** sobre las palabras clave del título + descripción:
 palabras en común ÷ palabras únicas de ambas obras × 100. Es una **simulación educativa**, no un detector de plagio profesional.
