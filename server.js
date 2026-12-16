@@ -77,6 +77,13 @@ app.get('/obras', (req, res) => {
   res.json(leerObras())
 })
 
+// GET /obras/:folio -> una obra (vista de detalle y certificado)
+app.get('/obras/:folio', (req, res) => {
+  const obra = leerObras().find((o) => o.folio === req.params.folio)
+  if (!obra) return res.status(404).json({ errores: ['No existe una obra con ese folio.'] })
+  res.json(obra)
+})
+
 // POST /obras -> recibe el archivo (campo "archivo") y los metadatos
 app.post('/obras', upload.single('archivo'), (req, res) => {
   const { folio = '', titulo = '', categoria = '', descripcion = '', autor = '' } = req.body

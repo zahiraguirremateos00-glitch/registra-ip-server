@@ -16,6 +16,7 @@ Queda escuchando en http://localhost:4000
 |---|---|---|
 | `POST` | `/obras` | Recibe `archivo` (multipart) y los metadatos: `folio`, `titulo`, `categoria`, `descripcion`, `autor`. Guarda el archivo en `uploads/` y el JSON en `data/obras/` |
 | `GET` | `/obras` | Regresa la lista de obras registradas |
+| `GET` | `/obras/:folio` | Regresa una obra (vista de detalle y certificado) |
 | `GET` | `/uploads/<archivo>` | Sirve el archivo guardado |
 
 ## Folio personalizado
