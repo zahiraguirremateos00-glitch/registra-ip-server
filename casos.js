@@ -12,6 +12,7 @@
 import express from 'express'
 import fs from 'node:fs'
 import path from 'node:path'
+import { requierePermiso } from './permisos.js'
 
 export const PREFIJO_CASO = 'CASO-2221'
 export const ESTADOS = ['Reportado', 'En revisión', 'Resuelto']
@@ -115,7 +116,11 @@ export function crearRutasCasos(dirCasos, leerObras) {
     res.status(201).json(caso)
   })
 
-  rutas.patch('/:folio/estado', (req, res) => {
+  // Práctica 8: solo Moderador o Administrador pueden mover casos (si no, 403).
+  // La validación va en el BACKEND porque el frontend se puede saltar: cualquiera
+  // puede mandar el PATCH con Postman, curl o la consola del navegador aunque el
+  // tablero se vea en modo solo lectura. Ocultar el botón no es seguridad.
+  rutas.patch('/:folio/estado', requierePermiso('moverCasos'), (req, res) => {
     const caso = leerCaso(req.params.folio)
     if (!caso) return res.status(404).json({ errores: ['No existe un caso con ese folio.'] })
 
@@ -139,7 +144,7 @@ export function crearRutasCasos(dirCasos, leerObras) {
     const ahora = new Date().toISOString()
     caso.estado = nuevo
     caso.fechaEstado = ahora
-    caso.historial.push({ estado: nuevo, fecha: ahora })
+    caso.historial.push({ estado: nuevo, fecha: ahora, rol: req.get('x-rol'), por: req.get('x-correo') ?? null })
     guardar(caso)
     res.json(caso)
   })
