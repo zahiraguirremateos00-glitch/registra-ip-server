@@ -34,7 +34,8 @@ export const TRANSICIONES = {
   Resuelto: [],
 }
 
-export function crearRutasCasos(dirCasos, leerObras) {
+// alCambiar(caso): se llama al crear un caso y en cada cambio de estado (notificaciones, Práctica 8)
+export function crearRutasCasos(dirCasos, leerObras, alCambiar = () => {}) {
   fs.mkdirSync(dirCasos, { recursive: true })
   const rutas = express.Router()
 
@@ -113,6 +114,7 @@ export function crearRutasCasos(dirCasos, leerObras) {
       historial: [{ estado: 'Reportado', fecha: ahora }],
     }
     guardar(caso)
+    alCambiar(caso)
     res.status(201).json(caso)
   })
 
@@ -146,6 +148,7 @@ export function crearRutasCasos(dirCasos, leerObras) {
     caso.fechaEstado = ahora
     caso.historial.push({ estado: nuevo, fecha: ahora, rol: req.get('x-rol'), por: req.get('x-correo') ?? null })
     guardar(caso)
+    alCambiar(caso)
     res.json(caso)
   })
 

@@ -19,6 +19,13 @@ export const USUARIOS_DE_PRUEBA = [
   { nombre: 'Mariana Ríos Pérez', correo: 'mariana.rios@registra-ip.test', tipoCreador: 'Escritor', rol: 'Creador' },
 ]
 
+// Nombre del usuario dado su correo (o null si no está registrado)
+export function nombreDeCorreo(archivo, correo) {
+  if (!correo || !fs.existsSync(archivo)) return null
+  const usuarios = JSON.parse(fs.readFileSync(archivo, 'utf8'))
+  return usuarios.find((u) => u.correo === correo.toLowerCase())?.nombre ?? null
+}
+
 export function crearRutasUsuarios(archivo) {
   if (!fs.existsSync(archivo)) {
     const ahora = new Date().toISOString()

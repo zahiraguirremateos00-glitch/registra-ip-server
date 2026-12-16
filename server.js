@@ -15,7 +15,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { obrasSimilares } from './similitud.js'
 import { crearRutasCasos } from './casos.js'
-import { crearRutasUsuarios } from './usuarios.js'
+import { crearRutasUsuarios, nombreDeCorreo } from './usuarios.js'
+import { crearNotificaciones } from './notificaciones.js'
 
 const PUERTO = 4000
 const PREFIJO_FOLIO = 'OBRA-2221'
@@ -27,6 +28,7 @@ const DIR_UPLOADS = path.join(__dirname, 'uploads')
 const DIR_OBRAS = path.join(__dirname, 'data', 'obras')
 const DIR_CASOS = path.join(__dirname, 'data', 'casos')
 const ARCHIVO_USUARIOS = path.join(__dirname, 'data', 'usuarios.json')
+const ARCHIVO_NOTIFICACIONES = path.join(__dirname, 'data', 'notificaciones.json')
 
 // Crea las carpetas si no existen
 fs.mkdirSync(DIR_UPLOADS, { recursive: true })
@@ -76,8 +78,17 @@ app.use('/uploads', express.static(DIR_UPLOADS))
 // Usuarios y roles (Práctica 8)
 app.use('/usuarios', crearRutasUsuarios(ARCHIVO_USUARIOS))
 
-// Casos de posible plagio (Práctica 7)
-app.use('/casos', crearRutasCasos(DIR_CASOS, leerObras))
+// Centro de notificaciones (Práctica 8)
+const notificaciones = crearNotificaciones(ARCHIVO_NOTIFICACIONES, (correo) =>
+  nombreDeCorreo(ARCHIVO_USUARIOS, correo),
+)
+app.use('/notificaciones', notificaciones.rutas)
+
+// Casos de posible plagio (Práctica 7); avisa a los autores en cada cambio
+app.use(
+  '/casos',
+  crearRutasCasos(DIR_CASOS, leerObras, (caso) => notificaciones.notificarCaso(caso, leerObras())),
+)
 
 app.get('/', (req, res) => {
   res.json({ servicio: 'registra-ip-server', estado: 'ok' })
@@ -100,7 +111,9 @@ app.get('/obras/:folio/similares', (req, res) => {
   const todas = leerObras()
   const obra = todas.find((o) => o.folio === req.params.folio)
   if (!obra) return res.status(404).json({ errores: ['No existe una obra con ese folio.'] })
-  res.json({ obra, similares: obrasSimilares(obra, todas, 3) })
+  const similares = obrasSimilares(obra, todas, 3)
+  notificaciones.notificarSimilitud(obra, similares) // (a) coincidencia > 70 % al comparar
+  res.json({ obra, similares })
 })
 
 // POST /obras -> recibe el archivo (campo "archivo") y los metadatos
@@ -143,6 +156,8 @@ app.post('/obras', upload.single('archivo'), (req, res) => {
   }
 
   fs.writeFileSync(path.join(DIR_OBRAS, `${nuevoFolio}.json`), JSON.stringify(obra, null, 2))
+  // (a) coincidencia > 70 % al registrar: se compara la obra nueva contra todas
+  notificaciones.notificarSimilitud(obra, obrasSimilares(obra, leerObras(), 3))
   res.status(201).json(obra)
 })
 
