@@ -8,3 +8,5 @@ data/obras/*
 !data/obras/.gitkeep
 data/casos/*
 !data/casos/.gitkeep
+data/usuarios.json
+data/notificaciones.json
