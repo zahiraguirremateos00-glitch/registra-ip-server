@@ -13,6 +13,7 @@ import multer from 'multer'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { obrasSimilares } from './similitud.js'
 
 const PUERTO = 4000
 const PREFIJO_FOLIO = 'OBRA-2221'
@@ -82,6 +83,14 @@ app.get('/obras/:folio', (req, res) => {
   const obra = leerObras().find((o) => o.folio === req.params.folio)
   if (!obra) return res.status(404).json({ errores: ['No existe una obra con ese folio.'] })
   res.json(obra)
+})
+
+// GET /obras/:folio/similares -> las 3 obras más parecidas (simulación educativa, ver similitud.js)
+app.get('/obras/:folio/similares', (req, res) => {
+  const todas = leerObras()
+  const obra = todas.find((o) => o.folio === req.params.folio)
+  if (!obra) return res.status(404).json({ errores: ['No existe una obra con ese folio.'] })
+  res.json({ obra, similares: obrasSimilares(obra, todas, 3) })
 })
 
 // POST /obras -> recibe el archivo (campo "archivo") y los metadatos

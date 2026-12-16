@@ -17,6 +17,11 @@ Queda escuchando en http://localhost:4000
 | `POST` | `/obras` | Recibe `archivo` (multipart) y los metadatos: `folio`, `titulo`, `categoria`, `descripcion`, `autor`. Guarda el archivo en `uploads/` y el JSON en `data/obras/` |
 | `GET` | `/obras` | Regresa la lista de obras registradas |
 | `GET` | `/obras/:folio` | Regresa una obra (vista de detalle y certificado) |
+| `GET` | `/obras/:folio/similares` | Compara la obra contra todas las demás y regresa las 3 más parecidas con su porcentaje |
+
+## Similitud (Práctica 6)
+`similitud.js` calcula el porcentaje con el **índice de Jaccard** sobre las palabras clave del título + descripción:
+palabras en común ÷ palabras únicas de ambas obras × 100. Es una **simulación educativa**, no un detector de plagio profesional.
 | `GET` | `/uploads/<archivo>` | Sirve el archivo guardado |
 
 ## Folio personalizado
