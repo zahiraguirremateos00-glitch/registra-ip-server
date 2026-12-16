@@ -1,0 +1,8 @@
+node_modules
+*.log
+
+# Archivos de obras y metadatos generados al usar el sistema
+uploads/*
+!uploads/.gitkeep
+data/obras/*
+!data/obras/.gitkeep

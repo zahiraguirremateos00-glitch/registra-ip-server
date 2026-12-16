@@ -1,0 +1,25 @@
+# REGISTRA-IP · Servidor
+**Zahir Aguirre Mateos** · Boleta 2026602221
+
+Backend en Node.js + Express de REGISTRA-IP. Recibe los archivos de las obras y sus metadatos.
+Lo usa el frontend [registra-ip-2221](https://github.com/zahiraguirremateos00-glitch/registra-ip-2221).
+
+## Cómo correrlo
+```
+npm install
+npm run dev
+```
+Queda escuchando en http://localhost:4000
+
+## Endpoints
+| Método | Ruta | Qué hace |
+|---|---|---|
+| `POST` | `/obras` | Recibe `archivo` (multipart) y los metadatos: `folio`, `titulo`, `categoria`, `descripcion`, `autor`. Guarda el archivo en `uploads/` y el JSON en `data/obras/` |
+| `GET` | `/obras` | Regresa la lista de obras registradas |
+| `GET` | `/uploads/<archivo>` | Sirve el archivo guardado |
+
+## Folio personalizado
+Cada obra recibe un folio consecutivo **`OBRA-2221-###`** (últimos 4 dígitos de la boleta).
+El archivo se guarda con ese mismo nombre, por ejemplo `uploads/OBRA-2221-001.png`.
+
+**Práctica 3:** Wizard de registro de obra (backend con multer y persistencia de archivos y metadatos).
