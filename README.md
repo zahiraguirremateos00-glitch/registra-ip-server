@@ -31,6 +31,21 @@ Los casos se guardan como JSON en `data/casos/` (código en `casos.js`).
 
 **Transiciones válidas:** Reportado → En revisión → Resuelto, un paso a la vez. Cualquier otra (saltar de Reportado a Resuelto, regresar de estado o mover un caso Resuelto) responde **400** con el motivo.
 
+## Roles, permisos y notificaciones (Práctica 8)
+Roles: **Creador**, **Moderador**, **Administrador** (`permisos.js`). El cliente manda su rol en `x-rol` y su correo en `x-correo`.
+
+| Método | Ruta | Quién |
+|---|---|---|
+| `POST` | `/usuarios/sesion` | Inicia sesión y regresa el usuario con su rol (nuevos = Creador) |
+| `GET` | `/usuarios` | Administrador |
+| `PATCH` | `/usuarios/:correo/rol` | Administrador |
+| `PATCH` | `/casos/:folio/estado` | Moderador o Administrador (si no, **403**) |
+| `GET` | `/notificaciones` | Las del usuario de `x-correo` |
+| `PATCH` | `/notificaciones/:id/leida` | Solo su destinatario (si no, 403) |
+| `PATCH` | `/notificaciones/leidas` | Marca todas las del usuario |
+
+Las notificaciones se generan solas (`notificaciones.js`): similitud mayor a 70 % al registrar o comparar una obra, y creación o cambio de estado de un caso, para los autores de las obras involucradas.
+
 ## Similitud (Práctica 6)
 `similitud.js` calcula el porcentaje con el **índice de Jaccard** sobre las palabras clave del título + descripción:
 palabras en común ÷ palabras únicas de ambas obras × 100. Es una **simulación educativa**, no un detector de plagio profesional.
