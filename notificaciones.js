@@ -90,5 +90,40 @@ export function crearNotificaciones(archivo, nombreDeCorreo) {
     res.json(propias)
   })
 
+  // Marca como leídas todas las del usuario conectado
+  rutas.patch('/leidas', (req, res) => {
+    const nombre = nombreDeCorreo(req.get('x-correo'))
+    if (!nombre) return res.status(401).json({ errores: ['Falta el header x-correo de un usuario registrado.'] })
+    const lista = leer()
+    let marcadas = 0
+    for (const n of lista) {
+      if (n.destinatario === nombre && !n.leida) {
+        n.leida = true
+        n.fechaLeida = new Date().toISOString()
+        marcadas++
+      }
+    }
+    guardar(lista)
+    res.json({ marcadas })
+  })
+
+  // Marca una como leída; solo su destinatario puede hacerlo (403 si es de otro usuario)
+  rutas.patch('/:id/leida', (req, res) => {
+    const nombre = nombreDeCorreo(req.get('x-correo'))
+    if (!nombre) return res.status(401).json({ errores: ['Falta el header x-correo de un usuario registrado.'] })
+    const lista = leer()
+    const notificacion = lista.find((n) => n.id === req.params.id)
+    if (!notificacion) return res.status(404).json({ errores: ['No existe esa notificación.'] })
+    if (notificacion.destinatario !== nombre) {
+      return res.status(403).json({ errores: ['Esa notificación es de otro usuario.'] })
+    }
+    if (!notificacion.leida) {
+      notificacion.leida = true
+      notificacion.fechaLeida = new Date().toISOString()
+      guardar(lista)
+    }
+    res.json(notificacion)
+  })
+
   return { rutas, notificar, notificarSimilitud, notificarCaso, leer, guardar }
 }
