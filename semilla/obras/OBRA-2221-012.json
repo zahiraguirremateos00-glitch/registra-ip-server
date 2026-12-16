@@ -1,0 +1,15 @@
+{
+    "folio":  "OBRA-2221-012",
+    "titulo":  "Ensayo sobre la ciudad",
+    "categoria":  "Literatura",
+    "descripcion":  "Ensayo personal sobre moverse en la CDMX.",
+    "autor":  "Zahir Aguirre Mateos",
+    "archivo":  {
+                    "nombreOriginal":  "ensayo-ciudad.txt",
+                    "guardadoComo":  "OBRA-2221-012.txt",
+                    "tipo":  "text/plain",
+                    "tamano":  145,
+                    "url":  "/uploads/OBRA-2221-012.txt"
+                },
+    "fechaRegistro":  "2026-11-11T21:00:00.000Z"
+}

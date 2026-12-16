@@ -1,0 +1,15 @@
+{
+  "folio": "OBRA-2221-003",
+  "titulo": "La ciudad despierta",
+  "categoria": "Literatura",
+  "descripcion": "Cuento corto sobre la ciudad de México al amanecer.",
+  "autor": "Zahir Aguirre Mateos",
+  "archivo": {
+    "nombreOriginal": "la-ciudad-despierta.txt",
+    "guardadoComo": "OBRA-2221-003.txt",
+    "tipo": "text/plain",
+    "tamano": 276,
+    "url": "/uploads/OBRA-2221-003.txt"
+  },
+  "fechaRegistro": "2026-12-16T02:48:25.289Z"
+}

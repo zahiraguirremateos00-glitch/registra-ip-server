@@ -1,0 +1,23 @@
+{
+  "folio": "CASO-2221-001",
+  "folioObraOriginal": "OBRA-2221-014",
+  "folioObraSospechosa": "OBRA-2221-015",
+  "porcentajeSimilitud": 82,
+  "estado": "Resuelto",
+  "fechaReporte": "2026-12-16T03:39:59.651Z",
+  "fechaEstado": "2026-12-16T03:42:44.877Z",
+  "historial": [
+    {
+      "estado": "Reportado",
+      "fecha": "2026-12-16T03:39:59.651Z"
+    },
+    {
+      "estado": "En revisión",
+      "fecha": "2026-12-16T03:41:16.203Z"
+    },
+    {
+      "estado": "Resuelto",
+      "fecha": "2026-12-16T03:42:44.877Z"
+    }
+  ]
+}

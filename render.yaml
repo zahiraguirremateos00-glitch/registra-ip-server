@@ -1,0 +1,14 @@
+# Despliegue en Render (Blueprint) — REGISTRA-IP · Práctica 10
+# En Render: New → Blueprint → elegir este repositorio. Crea el servicio web gratuito.
+# El nombre incluye los últimos 4 dígitos de la boleta: https://registra-ip-server-2221.onrender.com
+services:
+  - type: web
+    name: registra-ip-server-2221
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: '22'

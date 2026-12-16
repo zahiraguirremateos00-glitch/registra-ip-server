@@ -1,0 +1,15 @@
+{
+    "folio":  "OBRA-2221-007",
+    "titulo":  "Poemas del metro",
+    "categoria":  "Literatura",
+    "descripcion":  "Poemario breve escrito en el transporte público.",
+    "autor":  "Mariana Ríos Pérez",
+    "archivo":  {
+                    "nombreOriginal":  "poemas-metro.pdf",
+                    "guardadoComo":  "OBRA-2221-007.pdf",
+                    "tipo":  "application/pdf",
+                    "tamano":  3459,
+                    "url":  "/uploads/OBRA-2221-007.pdf"
+                },
+    "fechaRegistro":  "2026-09-10T22:10:00.000Z"
+}

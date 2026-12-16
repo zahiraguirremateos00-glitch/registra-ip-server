@@ -4,6 +4,13 @@
 Backend en Node.js + Express de REGISTRA-IP. Recibe los archivos de las obras y sus metadatos.
 Lo usa el frontend [registra-ip-2221](https://github.com/zahiraguirremateos00-glitch/registra-ip-2221).
 
+**API publicada:** https://registra-ip-server-2221.onrender.com (Render, plan gratuito)
+
+## Despliegue en Render (Práctica 10)
+- `render.yaml` define el servicio web gratuito `registra-ip-server-2221` (Render → New → Blueprint → este repositorio).
+- El puerto se toma de la variable `PORT` que asigna Render (en local, 4000).
+- El plan gratuito no guarda archivos de forma permanente y se duerme tras unos 15 minutos sin uso. Al arrancar sin datos, `server.js` copia las obras, archivos y casos de demostración de `semilla/`.
+
 ## Cómo correrlo
 ```
 npm install

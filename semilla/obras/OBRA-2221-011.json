@@ -1,0 +1,15 @@
+{
+    "folio":  "OBRA-2221-011",
+    "titulo":  "Melodía para un lunes",
+    "categoria":  "Música",
+    "descripcion":  "Pieza corta de 8 notas.",
+    "autor":  "Zahir Aguirre Mateos",
+    "archivo":  {
+                    "nombreOriginal":  "melodia-lunes.wav",
+                    "guardadoComo":  "OBRA-2221-011.wav",
+                    "tipo":  "audio/wav",
+                    "tamano":  88244,
+                    "url":  "/uploads/OBRA-2221-011.wav"
+                },
+    "fechaRegistro":  "2026-10-30T14:15:00.000Z"
+}

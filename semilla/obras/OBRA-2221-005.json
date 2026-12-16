@@ -1,0 +1,15 @@
+{
+    "folio":  "OBRA-2221-005",
+    "titulo":  "Retrato en blanco y negro",
+    "categoria":  "Fotografía",
+    "descripcion":  "Retrato de estudio con luz lateral.",
+    "autor":  "Zahir Aguirre Mateos",
+    "archivo":  {
+                    "nombreOriginal":  "retrato-bn.jpg",
+                    "guardadoComo":  "OBRA-2221-005.jpg",
+                    "tipo":  "image/jpeg",
+                    "tamano":  20693,
+                    "url":  "/uploads/OBRA-2221-005.jpg"
+                },
+    "fechaRegistro":  "2026-08-28T19:05:00.000Z"
+}

@@ -18,7 +18,8 @@ import { crearRutasCasos } from './casos.js'
 import { crearRutasUsuarios, nombreDeCorreo } from './usuarios.js'
 import { crearNotificaciones } from './notificaciones.js'
 
-const PUERTO = 4000
+// Render (y otros servicios) asignan el puerto en la variable PORT; en local se usa 4000
+const PUERTO = Number(process.env.PORT) || 4000
 const PREFIJO_FOLIO = 'OBRA-2221'
 const TAMANO_MAXIMO = 20 * 1024 * 1024 // 20 MB
 const CATEGORIAS = ['Diseño', 'Fotografía', 'Literatura', 'Audiovisual', 'Música', 'Otra']
@@ -33,6 +34,26 @@ const ARCHIVO_NOTIFICACIONES = path.join(__dirname, 'data', 'notificaciones.json
 // Crea las carpetas si no existen
 fs.mkdirSync(DIR_UPLOADS, { recursive: true })
 fs.mkdirSync(DIR_OBRAS, { recursive: true })
+
+// ---------- semilla de datos (Práctica 10) ----------
+// El plan gratuito de Render no guarda archivos de forma permanente: al reiniciar o volver a
+// desplegar, uploads/ y data/ quedan vacíos. Si no hay obras, se copian las de demostración
+// de semilla/ (obras, archivos y casos) para que el sistema publicado nunca aparezca vacío.
+function sembrarSiVacio() {
+  const hayObras = fs.readdirSync(DIR_OBRAS).some((f) => f.endsWith('.json'))
+  const DIR_SEMILLA = path.join(__dirname, 'semilla')
+  if (hayObras || !fs.existsSync(DIR_SEMILLA)) return
+  for (const [origen, destino] of [
+    ['obras', DIR_OBRAS],
+    ['casos', DIR_CASOS],
+    ['uploads', DIR_UPLOADS],
+  ]) {
+    fs.mkdirSync(destino, { recursive: true })
+    fs.cpSync(path.join(DIR_SEMILLA, origen), destino, { recursive: true })
+  }
+  console.log('Datos de demostración cargados desde semilla/')
+}
+sembrarSiVacio()
 
 // ---------- multer: dónde y con qué nombre se guarda el archivo ----------
 const almacenamiento = multer.diskStorage({

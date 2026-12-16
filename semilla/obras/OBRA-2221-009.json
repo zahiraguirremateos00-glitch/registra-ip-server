@@ -1,0 +1,15 @@
+{
+    "folio":  "OBRA-2221-009",
+    "titulo":  "Guion: El último tren",
+    "categoria":  "Audiovisual",
+    "descripcion":  "Guion de cortometraje de ficción.",
+    "autor":  "Zahir Aguirre Mateos",
+    "archivo":  {
+                    "nombreOriginal":  "guion-ultimo-tren.txt",
+                    "guardadoComo":  "OBRA-2221-009.txt",
+                    "tipo":  "text/plain",
+                    "tamano":  128,
+                    "url":  "/uploads/OBRA-2221-009.txt"
+                },
+    "fechaRegistro":  "2026-10-02T18:00:00.000Z"
+}

@@ -1,0 +1,25 @@
+{
+  "folio": "CASO-2221-002",
+  "folioObraOriginal": "OBRA-2221-001",
+  "folioObraSospechosa": "OBRA-2221-014",
+  "porcentajeSimilitud": 45,
+  "estado": "Resuelto",
+  "fechaReporte": "2026-12-16T03:41:57.728Z",
+  "fechaEstado": "2026-12-16T03:56:21.017Z",
+  "historial": [
+    {
+      "estado": "Reportado",
+      "fecha": "2026-12-16T03:41:57.728Z"
+    },
+    {
+      "estado": "En revisión",
+      "fecha": "2026-12-16T03:42:42.727Z"
+    },
+    {
+      "estado": "Resuelto",
+      "fecha": "2026-12-16T03:56:21.017Z",
+      "rol": "Moderador",
+      "por": "moderador.zahir@registra-ip.test"
+    }
+  ]
+}
