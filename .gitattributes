@@ -1,0 +1,6 @@
+# Archivos de obras: nunca convertir finales de línea
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.wav binary
