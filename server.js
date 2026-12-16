@@ -191,6 +191,7 @@ app.use((err, req, res, next) => {
   next(err)
 })
 
-app.listen(PUERTO, () => {
+// En Render hay que escuchar en todas las interfaces para que detecte el puerto
+app.listen(PUERTO, '0.0.0.0', () => {
   console.log(`REGISTRA-IP server escuchando en http://localhost:${PUERTO}`)
 })
